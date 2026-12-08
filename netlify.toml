@@ -14,6 +14,26 @@
   to = "/market-updates/:splat"
   status = 301
 
+[[redirects]]
+  from = "/expired"
+  to = "/didnt-sell/"
+  status = 301
+
+[[redirects]]
+  from = "/expired-listings"
+  to = "/didnt-sell/"
+  status = 301
+
+[[redirects]]
+  from = "/sell"
+  to = "/home-value/"
+  status = 301
+
+[[redirects]]
+  from = "/home-value"
+  to = "/home-value/"
+  status = 301
+
 # Keep source files and tooling off the public site.
 [[redirects]]
   from = "/content/*"

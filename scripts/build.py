@@ -17,30 +17,17 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitekit  # noqa: E402  (shared design system: scripts/sitekit.py)
+
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "content" / "posts"
 OUT_DIR = ROOT / "market-updates"
 SITE = "https://roysoldquick.com"
 TZ = ZoneInfo("America/Los_Angeles")
 
-ROY = {
-    "name": "Roy Quick",
-    "phone": "980-416-6412",
-    "tel": "+19804166412",
-    "email": "roy@roysoldquick.com",
-    "dre": "02417080",
-    "street": "222 Avenida Del Mar",
-    "city": "San Clemente",
-    "zip": "92672",
-    "socials": [
-        "https://www.instagram.com/roysoldquick/",
-        "https://www.youtube.com/@roysoldquick",
-        "https://www.facebook.com/profile.php?id=61581441453609",
-        "https://linktr.ee/roysoldquick",
-    ],
-}
-AREAS = ["San Clemente", "Dana Point", "Capistrano Beach", "San Juan Capistrano",
-         "Laguna Niguel", "Rancho Mission Viejo", "Orange County"]
+ROY = dict(sitekit.ROY, socials=sitekit.SAME_AS)
+AREAS = sitekit.CITY_NAMES + ["Orange County"]
 
 esc = html.escape
 
@@ -89,91 +76,28 @@ def img_url(src, width):
 
 # ---------- shared chunks ----------
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link rel="preconnect" href="https://images.unsplash.com">\n'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Figtree:wght@400;500;600;700&display=swap">\n'
-         '<link rel="stylesheet" href="/assets/blog.css">\n'
-         '<link rel="icon" type="image/png" href="/logo-dark.png">\n'
-         '<link rel="alternate" type="application/rss+xml" title="Roy Quick Market Updates" href="/feed.xml">')
+FONTS = '<link rel="preconnect" href="https://images.unsplash.com">\n' + sitekit.FONTS_LINKS
 
 
 def header():
-    return f"""<a class="skip" href="#main">Skip to main content</a>
-<header class="site">
-  <div class="wrap nav">
-    <a href="/" aria-label="Roy Quick Real Estate home"><img src="/logo-light.png" alt="Roy Quick Real Estate" width="58" height="54"></a>
-    <ul>
-      <li><a href="/#listings">Listings</a></li>
-      <li><a href="/#expired">Expired Listings</a></li>
-      <li><a href="/market-updates/" aria-current="page">Market Updates</a></li>
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#contact">Contact</a></li>
-    </ul>
-    <a class="call" href="tel:{ROY['tel']}">{ROY['phone']}</a>
-  </div>
-</header>"""
+    return sitekit.header("market-updates")
 
 
-def lead_band(heading="Thinking about selling, leasing or investing in South OC?"):
-    return f"""<section class="lead" id="talk">
-  <div class="wrap grid">
-    <div>
-      <span class="eyebrow">Talk to Roy</span>
-      <h2>{esc(heading)}</h2>
-      <p class="lede">Ask me what your home would sell or lease for today, or what these numbers mean for your street. I answer every message myself, usually the same day.</p>
-      <dl>
-        <div><dt>Call or text</dt><dd><a href="tel:{ROY['tel']}">{ROY['phone']}</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:{ROY['email']}">{ROY['email']}</a></dd></div>
-        <div><dt>Office</dt><dd>{ROY['street']}, {ROY['city']}</dd></div>
-      </dl>
-    </div>
-    <form data-lead novalidate>
-      <div class="f"><label for="l-name">Name</label><input id="l-name" name="name" autocomplete="name" required></div>
-      <div class="f"><label for="l-phone">Phone</label><input id="l-phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div class="f full"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="email"></div>
-      <div class="f full"><label for="l-type">I'm looking to</label>
-        <select id="l-type" name="looking_to"><option>Sell</option><option>Lease out my home</option><option>Get a home value</option><option>Invest</option><option>Buy</option><option>Other</option></select></div>
-      <div class="f full"><label for="l-address">Property address <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="l-address" name="address" autocomplete="street-address"></div>
-      <div class="f full"><label for="l-msg">How can I help?</label><textarea id="l-msg" name="message"></textarea></div>
-      <div class="f full"><label class="check" for="l-sms"><input type="checkbox" id="l-sms" name="sms_consent" value="yes"> <span>Yes, Roy Quick may text me about my real estate needs at the number above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to work with me.</span></label></div>
-      <div class="hp" aria-hidden="true"><label for="l-website">Leave this empty</label><input id="l-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="form-foot">
-        <button class="btn btn-dark" type="submit">Send to Roy</button>
-        <p class="fine">By sending this, you agree that Roy Quick may contact you by phone or email about your request. See the <a href="/privacy.html">Privacy Policy</a>.</p>
-        <p class="err" hidden></p>
-      </div>
-    </form>
-  </div>
-</section>"""
+def lead_band(heading="Thinking about selling your home?"):
+    return sitekit.contact_section(heading=heading, sub="Ask me what your home would sell for today, or what these numbers mean for your street. I answer every message myself, usually the same day.", source="Website - Blog", default="Sell")
 
 
 def footer():
-    return f"""<footer>
-  <div class="wrap">
-    <img src="/logo-light.png" alt="Roy Quick Real Estate" width="102" height="96" loading="lazy">
-    <div>
-      <p><strong>Roy Quick, Realtor®</strong> · CA DRE# {ROY['dre']} · <strong>LUXRE Realty, Inc.</strong> · CA DRE# 01897290<br>{ROY['street']}, {ROY['city']}, CA {ROY['zip']} · {ROY['phone']} · {ROY['email']}</p>
-      <p>Market statistics come from the third-party sources named in each post and are deemed reliable but not guaranteed. They are general information, not an appraisal, and not legal, tax or lending advice. Roy Quick is a licensed real estate salesperson with LUXRE Realty, Inc., which is responsible for this advertising. Equal Housing Opportunity.</p>
-      <p><a href="/market-updates/">Market Updates</a> · <a href="/feed.xml">RSS</a> · <a href="/privacy.html">Privacy Policy &amp; Terms</a> · <a href="/privacy.html#accessibility">Accessibility</a> · © {dt.date.today().year} Roy Quick Real Estate</p>
-    </div>
-  </div>
-</footer>
-<nav class="quickbar" aria-label="Contact Roy">
-  <a href="tel:{ROY['tel']}">Call Roy</a>
-  <a href="sms:{ROY['tel']}">Text</a>
-  <a href="mailto:{ROY['email']}">Email</a>
-</nav>
-<script src="/assets/lead.js" defer></script>"""
+    return sitekit.footer()
 
 
 def inline_cta():
     return f"""<aside class="cta" aria-label="Contact Roy">
   <h3>Want these numbers for your street?</h3>
-  <p>I'll pull the recent sales around your home and tell you honestly what it would sell or lease for right now. No pressure, no obligation.</p>
+  <p>I'll pull the recent sales around your home and tell you honestly what it would sell for right now. No pressure, no obligation.</p>
   <div class="row">
     <a class="btn btn-gold" href="tel:{ROY['tel']}">Call or text {ROY['phone']}</a>
-    <a class="btn btn-line" href="#talk">Ask me online</a>
+    <a class="btn btn-line" href="#contact">Ask me online</a>
   </div>
 </aside>"""
 
@@ -183,39 +107,11 @@ def ld(obj):
 
 
 def agent_ld():
-    return {
-        "@type": "RealEstateAgent",
-        "@id": f"{SITE}/#roy",
-        "name": "Roy Quick",
-        "alternateName": "Roy Quick Real Estate",
-        "url": f"{SITE}/",
-        "image": f"{SITE}/roy.jpg",
-        "telephone": "+1-980-416-6412",
-        "email": ROY["email"],
-        "address": {"@type": "PostalAddress", "streetAddress": ROY["street"], "addressLocality": ROY["city"],
-                    "addressRegion": "CA", "postalCode": ROY["zip"], "addressCountry": "US"},
-        "areaServed": [{"@type": "City", "name": f"{a}, CA"} if a != "Orange County" else
-                       {"@type": "AdministrativeArea", "name": "Orange County, CA"} for a in AREAS],
-        "parentOrganization": {"@type": "RealEstateAgent", "name": "LUXRE Realty, Inc.", "url": "https://luxrerealty.com/"},
-        "sameAs": ROY["socials"],
-    }
+    return sitekit.agent_ld()
 
 
 def person_ld():
-    return {
-        "@type": "Person",
-        "@id": f"{SITE}/#person",
-        "name": "Roy Quick",
-        "jobTitle": "Realtor®",
-        "url": f"{SITE}/",
-        "image": f"{SITE}/roy.jpg",
-        "worksFor": {"@type": "RealEstateAgent", "name": "LUXRE Realty, Inc.", "url": "https://luxrerealty.com/"},
-        "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license",
-                          "name": f"California DRE Salesperson License #{ROY['dre']}"},
-        "knowsAbout": ["San Clemente real estate", "Dana Point real estate", "South Orange County housing market",
-                       "Selling a home", "Leasing a home", "Real estate investing", "Expired listings"],
-        "sameAs": ROY["socials"],
-    }
+    return sitekit.person_ld()
 
 
 # ---------- pages ----------
@@ -253,13 +149,14 @@ def author_html():
   <img src="/assets/roy-avatar.jpg" alt="Roy Quick" width="96" height="96" loading="lazy">
   <div>
     <h2>Written by Roy Quick</h2>
-    <p>I'm a Realtor® with LUXRE Realty, based in San Clemente. I help South Orange County homeowners sell or lease their homes, and I love running the numbers with investors. Every week I break down what's actually happening in our local market, with sources, so you can make your next move with confidence.</p>
+    <p>I'm an Orange County Realtor® and listing agent with LUXRE Realty, based in San Clemente. I help homeowners sell their homes, including homes that didn't sell the first time. Every week I break down what's actually happening in our local market, with sources, so you can make your next move with confidence.</p>
     <div class="row">
       <a href="tel:{ROY['tel']}">Call {ROY['phone']}</a>
       <a href="sms:{ROY['tel']}">Text me</a>
       <a href="mailto:{ROY['email']}">Email</a>
       <a href="https://www.instagram.com/roysoldquick/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.youtube.com/@roysoldquick" target="_blank" rel="noopener">YouTube</a>
+      <a href="/home-value/">My home value</a>
     </div>
   </div>
 </section>"""
@@ -310,8 +207,8 @@ def post_page(p, others):
                            for f in p["faq"]],
         })
     related = "\n".join(card(o, level="h3") for o in others[:3])
-    related_html = (f'<section class="related"><div class="wrap"><span class="eyebrow">Keep reading</span>'
-                    f'<h2 style="font-size:clamp(30px,3.6vw,42px);margin-top:12px">More South OC market updates</h2>'
+    related_html = (f'<section class="related"><div class="wrap"><p class="eyebrow">Keep reading</p>'
+                    f'<h2 class="h" style="margin-bottom:8px">More market updates</h2>'
                     f'<div class="posts">{related}</div></div></section>') if related else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -434,10 +331,10 @@ def index_page(posts):
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>Market Updates</nav>
     <h1>South OC <em>Market Updates</em></h1>
-    <p class="lede">Every Monday I break down the San Clemente, Dana Point, Capistrano Beach and Orange County housing market: prices, inventory, rates, and the local news that moves them. Real numbers, real sources, and what it means if you're thinking about selling, leasing or investing.</p>
+    <p class="lede">Every Monday I break down the San Clemente, Dana Point, Capistrano Beach and Orange County housing market: prices, inventory, rates, and the local news that moves them. Real numbers, real sources, and what it means if you're thinking about selling.</p>
     <div class="ctas">
       <a class="btn btn-gold" href="tel:{ROY['tel']}">Call or text {ROY['phone']}</a>
-      <a class="btn btn-line" href="#talk">What's my home worth?</a>
+      <a class="btn btn-line" href="/home-value/">What's my home worth?</a>
     </div>
   </div>
 </section>
@@ -456,17 +353,17 @@ def homepage_block(posts):
     if not posts:
         return ""
     cards = "\n".join(card(p, level="h3") for p in posts[:3])
-    return f"""<section class="band" id="market-updates" style="padding-top:0">
+    return f"""<section class="sec bone" id="market-updates">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Market updates</span>
-      <h2>What's happening in the South OC market</h2>
-      <p class="lede">A new update every Monday on San Clemente, Dana Point, Capistrano Beach and Orange County, with the numbers and sources behind it.</p>
+    <div class="shead">
+      <p class="eyebrow">Market updates</p>
+      <h2 class="h">What's happening in the Orange County market</h2>
+      <p class="lede" style="margin-top:18px">A new update every Monday, with the numbers and sources behind it, and what it means if you're thinking about selling.</p>
     </div>
     <div class="posts">
 {cards}
     </div>
-    <div class="more"><p>Read every weekly update, or ask me what it means for your home.</p><a class="btn btn-dark" href="/market-updates/">All market updates</a></div>
+    <div class="more"><p>Read every weekly update, or ask me what it means for your home.</p><a class="btn btn-line-dark" href="/market-updates/">All market updates</a></div>
   </div>
 </section>"""
 
@@ -486,7 +383,8 @@ def sitemap(posts):
     today = dt.date.today().isoformat()
     urls = [(f"{SITE}/", today, "weekly", "1.0"),
             (f"{SITE}/market-updates/", posts[0]["modified"].date().isoformat() if posts else today, "weekly", "0.9")]
-    urls += [(p["url"], p["modified"].date().isoformat(), "monthly", "0.8") for p in posts]
+    urls += [(SITE + u, today, "monthly", "0.9") for u in sitekit.STATIC_URLS if u != "/"]
+    urls += [(p["url"], p["modified"].date().isoformat(), "monthly", "0.7") for p in posts]
     urls.append((f"{SITE}/privacy.html", "2026-10-15", "yearly", "0.2"))
     body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>"
                      for u, m, c, pr in urls)
@@ -519,13 +417,25 @@ def feed(posts):
 
 def llms_txt(posts):
     lines = "\n".join(f"- [{p['title']}]({p['url']}): {p['description']}" for p in posts[:30])
+    cities = "\n".join(f"- [Sell your home in {c['name']}]({SITE}/sell/{c['slug']}/): {c['tag']}" for c in sitekit.CITIES)
+    profiles = "\n".join(f"- {n}: {u}" for n, u in sitekit.PROFILES)
     return f"""# Roy Quick Real Estate
 
-> Roy Quick is a Realtor® with LUXRE Realty, Inc. (CA DRE #{ROY['dre']}) based at {ROY['street']}, {ROY['city']}, CA {ROY['zip']}. He helps homeowners in San Clemente, Dana Point, Capistrano Beach, San Juan Capistrano and the rest of South Orange County sell or lease their homes, works with real estate investors, and specializes in relisting homes that did not sell the first time. Phone/text {ROY['phone']}, email {ROY['email']}.
+> Roy Quick is an Orange County Realtor® and listing agent with LUXRE Realty, Inc. (CA DRE #{ROY['dre']}), based at {ROY['street']}, {ROY['city']}, CA {ROY['zip']}. He helps homeowners sell their homes in San Clemente, Dana Point, San Juan Capistrano, Mission Viejo, Laguna Niguel, Irvine, Orange and across Orange County, including homes that did not sell the first time (expired or cancelled listings). Tagline: "Listed right. Sold Quick." Phone/text {ROY['phone']}, email {ROY['email']}. Rated 5.0 on Google.
 
 ## Main pages
-- [Home]({SITE}/): listings, expired-listing help, about Roy, LUXRE Realty, contact
-- [Market Updates]({SITE}/market-updates/): weekly South OC housing market reports with cited sources
+- [Home]({SITE}/): Roy's story, how he sells homes, listings, LUXRE Realty, contact
+- [What's my home worth?]({SITE}/home-value/): free home value report from Roy, usually within one business day
+- [Didn't sell the first time?]({SITE}/didnt-sell/): Roy's relist plan for expired and cancelled listings, with an Easy-Exit Listing Agreement
+- [About Roy]({SITE}/about/): background, values, reviews and profiles
+- [Listings]({SITE}/listings/): current listings and recent sales
+- [Market Updates]({SITE}/market-updates/): weekly Orange County housing market reports with cited sources
+
+## City seller pages
+{cities}
+
+## Profiles
+{profiles}
 
 ## Recent market updates
 {lines}
@@ -533,6 +443,7 @@ def llms_txt(posts):
 
 
 def main():
+    sitekit.write_static()
     posts = load_posts("--drafts" in sys.argv)
     OUT_DIR.mkdir(exist_ok=True)
     keep = {p["slug"] for p in posts}
