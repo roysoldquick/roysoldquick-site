@@ -182,9 +182,10 @@ REELS = [
     ("Dgq7TegSHEJ", "Touring a home under $3M"),
     ("DczsLIKS_v_", "New construction in San Clemente"),
     ("DeDVW3mya23", "A $1.2M San Clemente fixer with ocean views"),
-    ("DaCCgs-SZC5", "Nick's, San Clemente"),
+    ("DaCCgs-SZC5", "Listing photo day with LUXRE"),
+    ("DdDQclAS4MN", "You live where people vacation"),
+    ("DZ86kWAS5g1", "Nick's, San Clemente"),
     ("Db4jR5bKe-g", "Point Break Burger Co."),
-    ("DbKCKC2SScg", "On the San Clemente Pier"),
 ]
 
 LUXRE_STATS = [("$2B+", "Total sales volume"), ("14", "Years in real estate"), ("2", "Offices, San Clemente & Huntington Beach"), ("3", "Counties: LA, Orange & San Diego")]
@@ -197,7 +198,7 @@ LUXRE_NOTE = "Brokerage-wide figures for LUXRE Realty, Inc., as published at lux
 FONTS_LINKS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
                '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">\n'
-               '<link rel="stylesheet" href="/assets/site.css?v=20261208">\n'
+               '<link rel="stylesheet" href="/assets/site.css?v=20261208c">\n'
                '<link rel="icon" type="image/png" href="/logo-dark.png">\n'
                '<link rel="alternate" type="application/rss+xml" title="Roy Quick Market Updates" href="/feed.xml">')
 
@@ -325,7 +326,7 @@ def header(current=""):
         <li><a href="/about/"{cur("about")}>About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="phone" href="tel:{ROY['tel']}">{ROY['phone']}</a>
+      <a class="luxre-logo" href="https://luxrerealty.com/" target="_blank" rel="noopener" aria-label="LUXRE Realty"><img src="/assets/luxre-logo-light.png" alt="LUXRE Realty" width="120" height="62"></a>
     </nav>
   </div>
 </header>"""
@@ -410,7 +411,7 @@ def footer():
   <div class="cc-text"><strong>Talk to Roy</strong><span>Usually replies the same day</span></div>
   <div class="cc-btns"><a href="tel:{ROY['tel']}">Call</a><a href="sms:{ROY['tel']}">Text</a></div>
 </aside>
-<script src="/assets/site.js?v=20261208" defer></script>"""
+<script src="/assets/site.js?v=20261208c" defer></script>"""
 
 
 def page(title, desc, path, body, current="", og_image=None, graph=None, contact=None, extra_head=""):
@@ -484,7 +485,7 @@ def luxre_band():
 
 def reels_block():
     cards = "\n".join(
-        f'<figure class="reel"><iframe src="https://www.instagram.com/reel/{rid}/embed/" title="{esc(t)} (Instagram reel by @roysoldquick)" loading="lazy" allowtransparency="true" allow="encrypted-media; fullscreen" scrolling="no"></iframe><figcaption>{esc(t)}</figcaption></figure>'
+        f'<a class="reel" href="https://www.instagram.com/reel/{rid}/" target="_blank" rel="noopener"><span class="rimg"><img src="/assets/reels/{rid}.jpg" alt="{esc(t)}, Instagram reel by @roysoldquick" width="540" height="960" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="rcap">{esc(t)}</span></a>'
         for rid, t in REELS)
     return f"""<section class="sec reels" id="reels">
   <div class="wrap">
