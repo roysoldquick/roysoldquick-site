@@ -421,7 +421,7 @@ def llms_txt(posts):
     profiles = "\n".join(f"- {n}: {u}" for n, u in sitekit.PROFILES)
     return f"""# Roy Quick Real Estate
 
-> Roy Quick is an Orange County Realtor® and listing agent with LUXRE Realty, Inc. (CA DRE #{ROY['dre']}), based at {ROY['street']}, {ROY['city']}, CA {ROY['zip']}. He helps homeowners sell their homes in San Clemente, Dana Point, San Juan Capistrano, Mission Viejo, Laguna Niguel, Irvine, Orange and across Orange County, including homes that did not sell the first time (expired or cancelled listings). Tagline: "Listed right. Sold Quick." Phone/text {ROY['phone']}, email {ROY['email']}. Rated 5.0 on Google.
+> Roy Quick is an Orange County Realtor® and listing agent with LUXRE Realty, Inc. (CA DRE #{ROY['dre']}), based at {ROY['street']}, {ROY['city']}, CA {ROY['zip']}. He helps homeowners sell their homes in San Clemente, Dana Point, San Juan Capistrano, Mission Viejo, Laguna Niguel, Irvine, Orange and across Orange County, including homes that did not sell the first time (expired or cancelled listings). Every listing is marketed with Zillow Showcase. Tagline: "Listed right. Sold Quick." Phone/text {ROY['phone']}, email {ROY['email']}. Rated 5.0 on Google.
 
 ## Main pages
 - [Home]({SITE}/): Roy's story, how he sells homes, listings, LUXRE Realty, contact

@@ -198,7 +198,7 @@ LUXRE_NOTE = "Brokerage-wide figures for LUXRE Realty, Inc., as published at lux
 FONTS_LINKS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
                '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">\n'
-               '<link rel="stylesheet" href="/assets/site.css?v=20261208c">\n'
+               '<link rel="stylesheet" href="/assets/site.css?v=20261208d">\n'
                '<link rel="icon" type="image/png" href="/logo-dark.png">\n'
                '<link rel="alternate" type="application/rss+xml" title="Roy Quick Market Updates" href="/feed.xml">')
 
@@ -214,7 +214,7 @@ def agent_ld():
         "name": "Roy Quick, Realtor® – LUXRE Realty",
         "alternateName": ["Roy Quick", "Roy Quick Real Estate", "Roy Sold Quick"],
         "slogan": "Listed right. Sold Quick.",
-        "description": "Roy Quick is an Orange County Realtor® and listing agent with LUXRE Realty who helps homeowners sell their homes in San Clemente, Dana Point, San Juan Capistrano, Mission Viejo, Laguna Niguel, Irvine and Orange, including homes that didn't sell the first time.",
+        "description": "Roy Quick is an Orange County Realtor® and listing agent with LUXRE Realty who helps homeowners sell their homes in San Clemente, Dana Point, San Juan Capistrano, Mission Viejo, Laguna Niguel, Irvine and Orange, including homes that didn't sell the first time. Every listing is marketed with Zillow Showcase.",
         "url": f"{SITE}/",
         "image": f"{SITE}/roy.jpg",
         "logo": f"{SITE}/logo-dark.png",
@@ -227,7 +227,7 @@ def agent_ld():
         "areaServed": [{"@type": "City", "name": f"{c}, CA"} for c in CITY_NAMES] +
                       [{"@type": "AdministrativeArea", "name": "Orange County, CA"}],
         "knowsAbout": ["Selling a home", "Listing a home for sale", "Home valuation", "Pricing strategy",
-                       "Relisting expired and cancelled listings", "Real estate marketing",
+                       "Relisting expired and cancelled listings", "Real estate marketing", "Zillow Showcase listings",
                        "Orange County housing market"] + [f"{c} real estate" for c in CITY_NAMES],
         "parentOrganization": {"@type": "RealEstateAgent", "name": "LUXRE Realty, Inc.", "url": "https://luxrerealty.com/"},
         "sameAs": SAME_AS,
@@ -411,7 +411,7 @@ def footer():
   <div class="cc-text"><strong>Talk to Roy</strong><span>Usually replies the same day</span></div>
   <div class="cc-btns"><a href="tel:{ROY['tel']}">Call</a><a href="sms:{ROY['tel']}">Text</a></div>
 </aside>
-<script src="/assets/site.js?v=20261208c" defer></script>"""
+<script src="/assets/site.js?v=20261208d" defer></script>"""
 
 
 def page(title, desc, path, body, current="", og_image=None, graph=None, contact=None, extra_head=""):
@@ -483,6 +483,27 @@ def luxre_band():
 </section>"""
 
 
+SHOWCASE_STATS = [("75%", "More views, saves & shares"), ("2%", "Higher sale price, about $7K on average"), ("14", "Days: more likely to go pending in the first two weeks"), ("<1%", "Of Zillow listings get Showcase")]
+SHOWCASE_NOTE = "Figures published by Zillow for Zillow Showcase listings compared with similar, nearby non-Showcase listings on Zillow (zillow.com/sell/showcase and Zillow's Showcase seller facts, 2025 data). They are Zillow's averages, not a guarantee for any one home."
+
+
+def showcase_band(dark=False):
+    stats = "".join(f'<div><b>{v}</b><span>{k}</span></div>' for v, k in SHOWCASE_STATS)
+    feats = ["Top placement in Zillow search results", "A Showcase tag on the map and in search",
+             "Scrolling high-resolution photo gallery", "Interactive floor plan and virtual tour",
+             "Emails sent to buyers whose searches match your home"]
+    fl = "".join(f"<li>{f}</li>" for f in feats)
+    return f"""<section class="sec {'dark' if dark else 'bone'} showcase" id="zillow-showcase">
+  <div class="wrap">
+    <div class="shead center"><p class="eyebrow">Included with every listing</p><h2 class="h">Your home on Zillow Showcase</h2>
+    <p class="lede center-lede">Most buyers start on Zillow. Every home I list gets Zillow Showcase, Zillow's premium, immersive listing, so your home is the one buyers stop scrolling for.</p></div>
+    <div class="stats">{stats}</div>
+    <p class="note">{SHOWCASE_NOTE}</p>
+    <ul class="feats">{fl}</ul>
+  </div>
+</section>"""
+
+
 def reels_block():
     cards = "\n".join(
         f'<a class="reel" href="https://www.instagram.com/reel/{rid}/" target="_blank" rel="noopener"><span class="rimg"><img src="/assets/reels/{rid}.jpg" alt="{esc(t)}, Instagram reel by @roysoldquick" width="540" height="960" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="rcap">{esc(t)}</span></a>'
@@ -514,7 +535,7 @@ def cities_block(exclude=None):
 
 PROCESS = [
     ("01", "Price it right", "I study what actually sold near you, what didn't, and why. You get a clear price strategy with the comps behind it, not a number pulled from the air to win your listing."),
-    ("02", "Market it like it matters", "Professional photos and video, a property website, social media that reaches thousands of local viewers a month, and LUXRE's syndication to outlets around the world."),
+    ("02", "Market it like it matters", "Zillow Showcase on every listing, professional photos and video, a property website, social media that reaches thousands of local viewers a month, and LUXRE's syndication to outlets around the world."),
     ("03", "Negotiate and close", "I vet every buyer and their financing, negotiate hard on price and terms, and keep you updated every week until the keys change hands."),
 ]
 
@@ -580,6 +601,8 @@ def home():
 
 {process_block()}
 
+{showcase_band()}
+
 {luxre_band()}
 
 <section class="sec" id="listings">
@@ -637,6 +660,7 @@ def home_value():
         <li>The comparable sales I used, so you can see the math</li>
         <li>What buyers in your neighborhood are paying extra for right now</li>
         <li>The upgrades worth doing before you sell, and the ones to skip</li>
+        <li>How Zillow Showcase would feature your home</li>
         <li>An honest answer on timing, with no pressure to list</li>
       </ul>
       <p>Prefer to talk? Call or text me at <a href="tel:{ROY['tel']}">{ROY['phone']}</a>.</p>
@@ -702,6 +726,7 @@ def didnt_sell():
     </div>
   </div>
 </section>
+{showcase_band(dark=True)}
 <section class="sec bone">
   <div class="wrap">
     <div class="shead"><p class="eyebrow">How I relist your home</p><h2 class="h">A fresh start, with a real plan behind it</h2></div>
@@ -754,7 +779,7 @@ def city_page(c):
   <div class="wrap two">
     <div><p class="eyebrow">{n} listing agent</p><h2 class="h">Your {n} sale, done right</h2></div>
     <div class="prose"><p class="big">{esc(c['intro'])}</p>
-    <p>Every {n} listing I take gets a custom price strategy, professional photos and video, a single-property website, social media reach across Orange County, and LUXRE Realty's syndication network. And you'll always know where things stand.</p></div>
+    <p>Every {n} listing I take gets Zillow Showcase, a custom price strategy, professional photos and video, a single-property website, social media reach across Orange County, and LUXRE Realty's syndication network. And you'll always know where things stand.</p></div>
   </div>
 </section>
 <section class="sec bone">
@@ -763,6 +788,7 @@ def city_page(c):
     <div class="steps">{angle}</div>
   </div>
 </section>
+{showcase_band(dark=True)}
 <section class="sec">
   <div class="wrap two">
     <div><p class="eyebrow">Neighborhoods</p><h2 class="h">Where I sell in {n}</h2></div>
