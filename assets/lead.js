@@ -20,6 +20,7 @@ document.querySelectorAll("form[data-lead]").forEach(form => {
     if (d.message && d.message.trim()) lines.push("Message: " + d.message.trim());
     lines.push(textOk ? "Text consent: YES, checked the texting box on " + new Date().toLocaleString("en-US", {timeZone: "America/Los_Angeles"}) + " PT" : "Text consent: NO, do not text");
     const payload = {
+      event_type: /^(Buy|Something else)/.test(d.looking_to || "") ? "General Inquiry" : "Seller Inquiry",
       first_name: parts[0], last_name: parts.slice(1).join(" "),
       email: d.email.trim(), phone: d.phone.trim(), address: (d.address || "").trim(),
       source: "roysoldquick.com",

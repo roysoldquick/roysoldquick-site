@@ -97,7 +97,10 @@ document.querySelectorAll("form[data-lead]").forEach(form => {
     if (t("looking_to")) tags.push("Website - " + t("looking_to"));
     if (/Home Value|Didn't Sell|San Clemente|Dana Point|San Juan|Mission Viejo|Laguna Niguel|Irvine|Orange|Sell 2027/.test(source)) tags.push("Website - Seller");
     if (/Didn't Sell/.test(source)) tags.push("Website - Expired");
+    // Follow Up Boss files "Seller Inquiry" as a Seller and "General Inquiry" as a Buyer.
+    const buyer = /Home Search/.test(source) || ["Buy", "Something else"].includes(t("looking_to"));
     const payload = {
+      event_type: buyer ? "General Inquiry" : "Seller Inquiry",
       first_name: parts[0], last_name: parts.slice(1).join(" "),
       email: t("email"), phone: t("phone"), address: t("address"),
       source: "roysoldquick.com", tags: tags.join(", "), summary: lines.join("\n"), page: location.href

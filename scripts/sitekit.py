@@ -411,7 +411,7 @@ def footer():
   <div class="cc-text"><strong>Talk to Roy</strong><span>Usually replies the same day</span></div>
   <div class="cc-btns"><a href="tel:{ROY['tel']}">Call</a><a href="sms:{ROY['tel']}">Text</a></div>
 </aside>
-<script src="/assets/site.js?v=20261208d" defer></script>"""
+<script src="/assets/site.js?v=20261221d" defer></script>"""
 
 
 def page(title, desc, path, body, current="", og_image=None, graph=None, contact=None, extra_head=""):
@@ -908,7 +908,7 @@ def sell_2027():
     people only reach it from an ad, a caption or a link. Update the numbers when they get old."""
     title = "Thinking of Selling in 2027? Let's Talk | Roy Quick, Orange County Listing Agent"
     desc = "Orange County homeowners: find out what your home could sell for in 2027 and when to list. Free, with no pressure, from Roy Quick, listing agent with LUXRE Realty."
-    v = "20261221c"
+    v = "20261221d"
     picks = "".join(f'<label><input type="radio" name="timeline" value="{x}">{x}</label>'
                     for x in ["January to March", "Spring or summer", "Later in 2027", "Just curious"])
     faqs = [
