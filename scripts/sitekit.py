@@ -908,7 +908,7 @@ def sell_2027():
     people only reach it from an ad, a caption or a link. Update the numbers when they get old."""
     title = "Thinking of Selling in 2027? Let's Talk | Roy Quick, Orange County Listing Agent"
     desc = "Orange County homeowners: find out what your home could sell for in 2027 and when to list. Free, with no pressure, from Roy Quick, listing agent with LUXRE Realty."
-    v = "20261221b"
+    v = "20261221c"
     picks = "".join(f'<label><input type="radio" name="timeline" value="{x}">{x}</label>'
                     for x in ["January to March", "Spring or summer", "Later in 2027", "Just curious"])
     faqs = [
@@ -920,10 +920,29 @@ def sell_2027():
          "Nothing. The home value and the plan are free. If you decide to sell with me, we agree on the commission in writing before you sign, and commissions are always negotiable."),
         ("Which parts of Orange County do you cover?",
          "All of it, from San Clemente to La Habra and Seal Beach to Rancho Santa Margarita. Every price is built from the sales in your own neighborhood."),
-        ("My home was listed before and didn't sell. Can you help?",
-         "Yes. I'll go through what held it back, whether that was price, photos, exposure or communication, and what I'd do differently this time."),
     ]
     faq_items = "\n".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in faqs)
+    # View counts and 30-day totals: Roy's Instagram Insights, Dec. 21, 2026. Update them together.
+    reels = [("Dg_ttVsyOTA", "A $1.3M San Clemente fixer", "37.5K views"), ("DeDVW3mya23", "A $1.2M fixer with ocean views", "10.6K views"),
+             ("DdDQclAS4MN", "You live where people vacation", "5K views"), ("DaCCgs-SZC5", "Listing photo day with LUXRE", ""),
+             ("DczsLIKS_v_", "New construction in San Clemente", ""), ("Dgq7TegSHEJ", "Touring a home under $3M", "")]
+    reel_cards = "\n".join(
+        f'<a class="reel" href="https://www.instagram.com/reel/{rid}/" target="_blank" rel="noopener"><span class="rimg"><img src="/assets/reels/{rid}.jpg" alt="Instagram reel: {esc(t)}" width="540" height="960" loading="lazy"><span class="play" aria-hidden="true"></span>{f"<b>{n}</b>" if n else ""}</span><span class="lp-cap">{esc(t)}</span></a>'
+        for rid, t, n in reels)
+    reviews = [("Ryan Winners", "Roy has been absolutely great to work with from start to finish. He’s knowledgeable, professional, responsive, and genuinely cares about his clients."),
+               ("Alijah Sadler", "Very knowledgeable, and great communication. I appreciated how straightforward Roy was from our first conversation."),
+               ("Jose Sal", "Roy explain to me the whole process and how everything works.")]
+    review_cards = "\n".join(f'<figure><p class="stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote>“{q}”</blockquote><figcaption>{n}, Google review</figcaption></figure>' for n, q in reviews)
+    work = [("1272 &amp; 1274 W Court St", "Los Angeles", "In escrow", "Representing seller and buyer"), ("772 Saint Alban Rd", "San Jacinto", "In escrow", "Representing the seller"),
+            ("2117 N Orange Olive Rd", "Orange", "For sale", "Representing the seller"), ("811 E Burton Ave", "Orange", "Closed November 2026", "Represented the buyers")]
+    work_rows = "\n".join(f"<li><strong>{ad}<small>{c}</small></strong><span>{st}<small>{side}</small></span></li>" for ad, c, st, side in work)
+    holds = [("I have a low mortgage rate", "That's a real cost, so we put it on paper. I'll estimate what you'd walk away with after the sale, and you compare that with staying put. Sometimes keeping the house is the better move, and I'll say so."),
+             ("My home needs work", "It may need less than you think. I'll walk through it with you and sort the list into what pays you back, what a buyer can take on, and what to leave alone."),
+             ("I don't know what it's worth", "That's the first thing we fix. I'll send you a price range with the nearby sales behind it, so you're working from real numbers."),
+             ("I need time to find my next place", "You can ask for more time as part of the deal. Sellers often negotiate a longer escrow, or stay in the home for a while after closing."),
+             ("I tried before and it didn't sell", "I'll go through what held it back, whether that was price, photos, exposure or communication, and show you what I'd do differently this time."),
+             ("I'm waiting for the right time", "Then let's get you ready now. Knowing your number and finishing the small repairs early means you can list when the timing suits you.")]
+    hold_items = "\n".join(f"<details{' open' if i == 0 else ''} name=\"hold\"><summary>{esc(q)}</summary><p>{esc(t)}</p></details>" for i, (q, t) in enumerate(holds))
     css = f'<link rel="stylesheet" href="/assets/sell-2027.css?v={v}">\n'
     top = head(title, desc, "/sell-2027/", f"{SITE}/assets/sell-2027-share.jpg", extra_head=css).replace(
         'content="index,follow,max-image-preview:large"', 'content="noindex,follow"')
@@ -999,7 +1018,23 @@ def sell_2027():
   </div>
 </section>
 
-<section class="lp-sec lp-meet">
+<section class="lp-sec lp-reels" id="reels">
+  <div class="wrap">
+    <div class="shead"><h2 class="h">How I get homes seen</h2>
+    <p class="lede" style="margin-top:16px">A sign in the yard reaches your street. My videos reach people who've never heard of me, and that's where new buyers come from.</p></div>
+    <dl class="lp-nums lp-four">
+      <div><dt>58K+</dt><dd>views in the last 30 days</dd></div>
+      <div><dt>22K+</dt><dd>people reached in the last 30 days</dd></div>
+      <div><dt>76%</dt><dd>of those views came from people who don't follow me</dd></div>
+      <div><dt>37.5K</dt><dd>views on my top recent reel</dd></div>
+    </dl>
+    <div class="reelrow" tabindex="0" role="region" aria-label="Instagram reels">{reel_cards}</div>
+    <p class="note">From Instagram Insights for @roysoldquick, Instagram and Facebook combined, Dec. 21, 2026. The reels show homes and places around Orange County, not only my listings.</p>
+    <div class="cta-row"><a class="btn btn-gold" href="#start">Get my number</a><a class="btn btn-line-dark" href="https://www.instagram.com/roysoldquick/" target="_blank" rel="noopener">See more on Instagram</a></div>
+  </div>
+</section>
+
+<section class="lp-sec lp-meet bone">
   <div class="wrap two">
     <img src="/roy.jpg" alt="Roy Quick near the San Clemente Pier" width="1100" height="1650" loading="lazy">
     <div class="prose">
@@ -1012,9 +1047,28 @@ def sell_2027():
   </div>
 </section>
 
+<section class="lp-sec lp-proof">
+  <div class="wrap">
+    <div class="shead"><h2 class="h">What clients say</h2></div>
+    <div class="lp-revs">{review_cards}</div>
+    <p class="note">Excerpts from my <a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Google reviews</a>: 5.0 stars from 3 reviews as of Dec. 21, 2026.</p>
+    <h3 class="lp-h3">What I've been working on</h3>
+    <ul class="lp-work">{work_rows}</ul>
+  </div>
+</section>
+
 {showcase_band()}
 
 {luxre_band()}
+
+<section class="lp-sec lp-hold">
+  <div class="wrap two">
+    <div><h2 class="h">What's holding you back?</h2>
+    <p class="lede" style="margin-top:16px">Tap the one that sounds like you.</p>
+    <div class="cta-row"><a class="btn btn-gold" href="#start">Talk it through</a></div></div>
+    <div class="faq">{hold_items}</div>
+  </div>
+</section>
 
 <section class="sec faqsec lp-sec" style="padding-block:clamp(60px,8vw,112px)"><div class="wrap two">
   <h2 class="h">Good questions to ask first</h2>
