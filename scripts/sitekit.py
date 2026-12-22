@@ -906,9 +906,9 @@ def home_search():
 def sell_2027():
     """Ad landing page for Instagram and Facebook. Not in the menu or sitemap, and noindex:
     people only reach it from an ad, a caption or a link. Update the numbers when they get old."""
-    title = "Thinking of Selling in 2027? Let's Talk | Roy Quick, Realtor®"
-    desc = "Orange County homeowners: find out what your home could sell for in 2027 and when to list. Free, with no pressure, from Roy Quick with LUXRE Realty."
-    v = "20261221"
+    title = "Thinking of Selling in 2027? Let's Talk | Roy Quick, Orange County Listing Agent"
+    desc = "Orange County homeowners: find out what your home could sell for in 2027 and when to list. Free, with no pressure, from Roy Quick, listing agent with LUXRE Realty."
+    v = "20261221b"
     picks = "".join(f'<label><input type="radio" name="timeline" value="{x}">{x}</label>'
                     for x in ["January to March", "Spring or summer", "Later in 2027", "Just curious"])
     faqs = [
@@ -918,8 +918,8 @@ def sell_2027():
          "It depends on your home and your next move. Spring usually brings more buyers, and it also brings more homes to compete with. I'll show you both sides for your neighborhood so you can pick."),
         ("What does it cost to talk?",
          "Nothing. The home value and the plan are free. If you decide to sell with me, we agree on the commission in writing before you sign, and commissions are always negotiable."),
-        ("What if I need to buy my next home too?",
-         "We plan both moves together, so you know how the timing and the money work before your home goes on the market."),
+        ("Which parts of Orange County do you cover?",
+         "All of it, from San Clemente to La Habra and Seal Beach to Rancho Santa Margarita. Every price is built from the sales in your own neighborhood."),
         ("My home was listed before and didn't sell. Can you help?",
          "Yes. I'll go through what held it back, whether that was price, photos, exposure or communication, and what I'd do differently this time."),
     ]
@@ -932,7 +932,7 @@ def sell_2027():
 <a class="skip" href="#main">Skip to main content</a>
 <header class="lp-bar">
   <div class="bar">
-    <a class="brand" href="/" aria-label="Roy Quick Real Estate, home"><img src="/logo-light.png" alt="" width="48" height="45"><span>Roy Quick<small>Realtor® · DRE# {ROY['dre']}</small></span></a>
+    <a class="brand" href="/" aria-label="Roy Quick Real Estate, home"><img src="/logo-light.png" alt="" width="48" height="45"><span>Roy Quick<small>Listing agent · DRE# {ROY['dre']}</small></span></a>
     <span class="luxre-logo"><img src="/assets/luxre-logo-light.png" alt="LUXRE Realty" width="120" height="62"></span>
   </div>
 </header>
@@ -945,7 +945,7 @@ def sell_2027():
       <p class="lede">Let's talk. I'll tell you what your home could sell for, what's worth fixing first, and when I'd list it. It's free, and there's no pressure to sell.</p>
       <div class="lp-who">
         <img src="/assets/roy-avatar.jpg" alt="Roy Quick" width="64" height="64">
-        <p><strong>You'll talk to me, Roy.</strong><span>San Clemente Realtor® with LUXRE Realty. <a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">5.0 on Google</a></span></p>
+        <p><strong>You'll talk to me, Roy.</strong><span>Orange County listing agent with LUXRE Realty. <a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">5.0 on Google</a></span></p>
       </div>
     </div>
     <form class="lead-form lp-form" data-lead data-source="Website - Sell 2027 Ad" novalidate>
@@ -977,14 +977,14 @@ def sell_2027():
 <section class="lp-sec">
   <div class="wrap">
     <div class="shead"><h2 class="h">What 2026 tells us about 2027</h2>
-    <p class="lede" style="margin-top:16px">Here's how San Clemente did over the past 12 months, even with mortgage rates around 7%.</p></div>
+    <p class="lede" style="margin-top:16px">Across Orange County, prices held and homes that sold went quickly. But more listings also came off the market without selling.</p></div>
     <dl class="lp-nums">
-      <div><dt>12 days</dt><dd>for the typical home to go under contract, down from 22 the year before</dd></div>
-      <div><dt>98.4%</dt><dd>of the original list price, on average, is what sellers got</dd></div>
-      <div><dt>+1.4%</dt><dd>on the median sale price, to $1,775,000</dd></div>
+      <div><dt>$1.4M</dt><dd>median price for a single-family home in November, flat from a year ago</dd></div>
+      <div><dt>26 days</dt><dd>on the market for the typical home that sold in November</dd></div>
+      <div><dt>332</dt><dd>listings expired without selling in November, up 20% from a year ago</dd></div>
     </dl>
-    <p class="lp-real">Across Orange County, though, buyers have about 24% more homes to choose from than a year ago. So the price you start at matters more now, and it's worth planning before you list.</p>
-    <p class="note">San Clemente: RealaTrends, CRMLS data, 12 months to Dec. 18, 2026. Inventory: Orange County Housing Report, Dec. 14, 2026. Past results don't predict what any one home will sell for.</p>
+    <p class="lp-real">The difference usually comes down to the price you start at, how the home shows, and who sees it. That's what we'd work out before you list.</p>
+    <p class="note">Orange County, November 2026. Median price: California Association of REALTORS®, existing single-family homes. Days on market and expired listings: CRMLS data compiled by Just Appraisals, Dec. 7, 2026. Past results don't predict what any one home will sell for.</p>
   </div>
 </section>
 
@@ -1005,7 +1005,7 @@ def sell_2027():
     <div class="prose">
       <h2 class="h">Hi, I'm Roy</h2>
       <p class="big">Selling your home is a big deal. It's memories, it's your next chapter, and it's a lot of money on the line.</p>
-      <p>I live in San Clemente and my office is on Avenida Del Mar. When you call, you get me, and I'll be straight with you about price and timing, even if the answer is to wait.</p>
+      <p>I'm a listing agent. Helping homeowners sell is what I do every day, all over Orange County. When you call, you get me, and I'll be straight with you about price and timing, even if the answer is to wait.</p>
       <p>If you list with me and I'm not delivering, you can cancel anytime. I'd rather earn it than lock you in.</p>
       <p class="sig">Roy Quick</p>
     </div>
