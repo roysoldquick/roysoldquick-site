@@ -70,7 +70,7 @@ reasons.forEach(b => b.addEventListener("click", () => {
 
 // ----- lead forms -----
 const LABELS = {looking_to: "Looking to", timeline: "Timeline", reason: "Why it didn't sell", contact_pref: "Contact preference",
-  area: "Area", budget: "Budget", beds: "Beds", also_selling: "Also needs to sell"};
+  area: "Area", budget: "Budget", beds: "Beds", also_selling: "Also needs to sell", campaign: "Came from"};
 
 document.querySelectorAll("form[data-lead]").forEach(form => {
   const err = form.querySelector(".err");
@@ -95,7 +95,7 @@ document.querySelectorAll("form[data-lead]").forEach(form => {
     lines.push(textOk ? "Text consent: YES, checked the texting box on " + new Date().toLocaleString("en-US", {timeZone: "America/Los_Angeles"}) + " PT" : "Text consent: NO, do not text");
     const tags = [source];
     if (t("looking_to")) tags.push("Website - " + t("looking_to"));
-    if (/Home Value|Didn't Sell|San Clemente|Dana Point|San Juan|Mission Viejo|Laguna Niguel|Irvine|Orange/.test(source)) tags.push("Website - Seller");
+    if (/Home Value|Didn't Sell|San Clemente|Dana Point|San Juan|Mission Viejo|Laguna Niguel|Irvine|Orange|Sell 2027/.test(source)) tags.push("Website - Seller");
     if (/Didn't Sell/.test(source)) tags.push("Website - Expired");
     const payload = {
       first_name: parts[0], last_name: parts.slice(1).join(" "),

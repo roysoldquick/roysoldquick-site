@@ -903,9 +903,154 @@ def home_search():
                 contact={"heading": "Buying and selling at the same time?", "sub": "I'll map out both moves so you're never stuck between homes.", "source": "Website - Home Search", "default": "Buy"})
 
 
+def sell_2027():
+    """Ad landing page for Instagram and Facebook. Not in the menu or sitemap, and noindex:
+    people only reach it from an ad, a caption or a link. Update the numbers when they get old."""
+    title = "Thinking of Selling in 2027? Let's Talk | Roy Quick, Realtor®"
+    desc = "Orange County homeowners: find out what your home could sell for in 2027 and when to list. Free, with no pressure, from Roy Quick with LUXRE Realty."
+    v = "20261221"
+    picks = "".join(f'<label><input type="radio" name="timeline" value="{x}">{x}</label>'
+                    for x in ["January to March", "Spring or summer", "Later in 2027", "Just curious"])
+    faqs = [
+        ("Do I have to decide anything now?",
+         "No. Most people I talk to are still months out. We go over your home and your timing, you get a number and a plan, and you decide what to do with it."),
+        ("When is the best time to list in 2027?",
+         "It depends on your home and your next move. Spring usually brings more buyers, and it also brings more homes to compete with. I'll show you both sides for your neighborhood so you can pick."),
+        ("What does it cost to talk?",
+         "Nothing. The home value and the plan are free. If you decide to sell with me, we agree on the commission in writing before you sign, and commissions are always negotiable."),
+        ("What if I need to buy my next home too?",
+         "We plan both moves together, so you know how the timing and the money work before your home goes on the market."),
+        ("My home was listed before and didn't sell. Can you help?",
+         "Yes. I'll go through what held it back, whether that was price, photos, exposure or communication, and what I'd do differently this time."),
+    ]
+    faq_items = "\n".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in faqs)
+    css = f'<link rel="stylesheet" href="/assets/sell-2027.css?v={v}">\n'
+    top = head(title, desc, "/sell-2027/", f"{SITE}/assets/sell-2027-share.jpg", extra_head=css).replace(
+        'content="index,follow,max-image-preview:large"', 'content="noindex,follow"')
+    return f"""{top}
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="lp-bar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Roy Quick Real Estate, home"><img src="/logo-light.png" alt="" width="48" height="45"><span>Roy Quick<small>Realtor® · DRE# {ROY['dre']}</small></span></a>
+    <span class="luxre-logo"><img src="/assets/luxre-logo-light.png" alt="LUXRE Realty" width="120" height="62"></span>
+  </div>
+</header>
+<main id="main">
+<section class="lp-hero" id="start">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Orange County homeowners</p>
+      <h1>Thinking of selling in <em>2027?</em></h1>
+      <p class="lede">Let's talk. I'll tell you what your home could sell for, what's worth fixing first, and when I'd list it. It's free, and there's no pressure to sell.</p>
+      <div class="lp-who">
+        <img src="/assets/roy-avatar.jpg" alt="Roy Quick" width="64" height="64">
+        <p><strong>You'll talk to me, Roy.</strong><span>San Clemente Realtor® with LUXRE Realty. <a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">5.0 on Google</a></span></p>
+      </div>
+    </div>
+    <form class="lead-form lp-form" data-lead data-source="Website - Sell 2027 Ad" novalidate>
+      <input type="hidden" name="looking_to" value="Sell"><input type="hidden" name="campaign" value="">
+      <div class="step1">
+        <div><h2>What could your home sell for?</h2><p class="sub">Two quick questions, then I'll get to work on your number.</p>
+        <p class="legend" id="lp-when">When are you thinking of selling?</p>
+        <div class="picks" role="radiogroup" aria-labelledby="lp-when">{picks}</div></div>
+        <div class="f"><label for="lp-address">Your home's address</label><input id="lp-address" name="address" autocomplete="street-address" required></div>
+        <p class="err1" data-err1 role="alert" hidden></p>
+        <button class="btn btn-gold" type="button" data-next>Next</button>
+      </div>
+      <div class="step2" hidden>
+        <div><h2 tabindex="-1">Where should I send it?</h2><p class="sub">I'll reach out myself, usually the same day.</p></div>
+        <div class="f"><label for="lp-name">Name</label><input id="lp-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="lp-phone">Phone</label><input id="lp-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="lp-email">Email</label><input id="lp-email" name="email" type="email" autocomplete="email"></div>
+        <label class="check" for="lp-sms"><input type="checkbox" id="lp-sms" name="sms_consent" value="yes"> <span>Yes, Roy Quick may text me about my real estate needs at the number above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to work with me.</span></label>
+        <div class="hp" aria-hidden="true"><label for="lp-website">Leave this empty</label><input id="lp-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="err" role="alert" hidden></p>
+        <button class="btn btn-gold" type="submit">Let's talk</button>
+        <p class="fine">By sending this, you agree that Roy Quick may contact you by phone or email about your request. See the <a href="/privacy.html">Privacy Policy</a>.</p>
+        <button class="lp-back" type="button" data-back>Back</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="wrap">
+    <div class="shead"><h2 class="h">What 2026 tells us about 2027</h2>
+    <p class="lede" style="margin-top:16px">Here's how San Clemente did over the past 12 months, even with mortgage rates around 7%.</p></div>
+    <dl class="lp-nums">
+      <div><dt>12 days</dt><dd>for the typical home to go under contract, down from 22 the year before</dd></div>
+      <div><dt>98.4%</dt><dd>of the original list price, on average, is what sellers got</dd></div>
+      <div><dt>+1.4%</dt><dd>on the median sale price, to $1,775,000</dd></div>
+    </dl>
+    <p class="lp-real">Across Orange County, though, buyers have about 24% more homes to choose from than a year ago. So the price you start at matters more now, and it's worth planning before you list.</p>
+    <p class="note">San Clemente: RealaTrends, CRMLS data, 12 months to Dec. 18, 2026. Inventory: Orange County Housing Report, Dec. 14, 2026. Past results don't predict what any one home will sell for.</p>
+  </div>
+</section>
+
+<section class="lp-sec sec bone" style="padding-block:clamp(60px,8vw,112px)">
+  <div class="wrap">
+    <div class="shead"><h2 class="h">How we'd get there</h2></div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Know your number</h3><p>I look at what sold near you, what didn't, and why. You see the sales behind the price, so you can check my math.</p></div>
+      <div class="step"><span class="num">2</span><h3>Get the home ready</h3><p>I walk through it with you and point out what buyers will pay more for, and what you can leave alone.</p></div>
+      <div class="step"><span class="num">3</span><h3>Launch it right</h3><p>Professional photos and video, Zillow Showcase, and social media. Then I vet the buyers, negotiate, and update you every week until it closes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec lp-meet">
+  <div class="wrap two">
+    <img src="/roy.jpg" alt="Roy Quick near the San Clemente Pier" width="1100" height="1650" loading="lazy">
+    <div class="prose">
+      <h2 class="h">Hi, I'm Roy</h2>
+      <p class="big">Selling your home is a big deal. It's memories, it's your next chapter, and it's a lot of money on the line.</p>
+      <p>I live in San Clemente and my office is on Avenida Del Mar. When you call, you get me, and I'll be straight with you about price and timing, even if the answer is to wait.</p>
+      <p>If you list with me and I'm not delivering, you can cancel anytime. I'd rather earn it than lock you in.</p>
+      <p class="sig">Roy Quick</p>
+    </div>
+  </div>
+</section>
+
+{showcase_band()}
+
+{luxre_band()}
+
+<section class="sec faqsec lp-sec" style="padding-block:clamp(60px,8vw,112px)"><div class="wrap two">
+  <h2 class="h">Good questions to ask first</h2>
+  <div class="faq">{faq_items}</div>
+</div></section>
+
+<section class="lp-end">
+  <div class="wrap">
+    <h2>Let's talk about your 2027</h2>
+    <p>Send me your address and I'll get started, or call or text me at {ROY['phone']}.</p>
+    <div class="cta-row"><a class="btn btn-gold" href="#start">Get my number</a><a class="btn btn-line" href="tel:{ROY['tel']}">Call Roy</a></div>
+  </div>
+</section>
+</main>
+<footer class="lp-foot"><div class="wrap">
+  <p><strong>Roy Quick, Realtor®</strong> · CA DRE# {ROY['dre']} · <strong>LUXRE Realty, Inc.</strong> · CA DRE# 01897290 · {ROY['street']}, {ROY['city']}, CA {ROY['zip']}</p>
+  <p>Roy Quick is a licensed real estate salesperson with LUXRE Realty, Inc., which is responsible for this advertising. Home value estimates are not appraisals. Information is deemed reliable but not guaranteed. If your home is already listed with another broker, this is not meant as a solicitation. Equal Housing Opportunity.</p>
+  <p><a href="/privacy.html">Privacy Policy &amp; Terms</a> · <a href="/privacy.html#accessibility">Accessibility</a> · © {dt.date.today().year} Roy Quick Real Estate</p>
+</div></footer>
+<aside class="callcard" aria-label="Call or text Roy">
+  <button class="cc-close" type="button" aria-label="Hide">×</button>
+  <img src="/assets/roy-avatar.jpg" alt="" width="52" height="52">
+  <div class="cc-text"><strong>Talk to Roy</strong><span>Usually replies the same day</span></div>
+  <div class="cc-btns"><a href="tel:{ROY['tel']}">Call</a><a href="sms:{ROY['tel']}">Text</a></div>
+</aside>
+<script src="/assets/sell-2027.js?v={v}" defer></script>
+<script src="/assets/site.js?v={v}" defer></script>
+</body>
+</html>
+"""
+
+
 def static_pages():
     pages = {"index.html": home(), "home-value/index.html": home_value(), "didnt-sell/index.html": didnt_sell(),
-             "about/index.html": about(), "listings/index.html": listings_page(), "home-search/index.html": home_search()}
+             "about/index.html": about(), "listings/index.html": listings_page(), "home-search/index.html": home_search(),
+             "sell-2027/index.html": sell_2027()}  # ad page: left out of STATIC_URLS on purpose
     for c in CITIES:
         pages[f"sell/{c['slug']}/index.html"] = city_page(c)
     return pages

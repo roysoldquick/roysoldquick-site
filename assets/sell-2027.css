@@ -1,0 +1,68 @@
+/* /sell-2027/ : the ad landing page. Builds on site.css; one job, one form. */
+.lp-bar{background:var(--ink);color:#fff;border-bottom:1px solid #1f1f1f}
+.lp-bar .bar{padding-top:10px;padding-bottom:10px}
+.lp-bar .luxre-logo{padding-left:0;border:0}
+.lp-hero{position:relative;background:var(--ink);color:#c9c6bf;isolation:isolate;overflow:hidden}
+.lp-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,11,.93),rgba(11,11,11,.66)),url("https://images.unsplash.com/photo-1519050959391-ce49bd1a6058?auto=format&fit=crop&w=1800&q=70") center 45%/cover}
+.lp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.lp-hero .eyebrow{color:var(--gold-2)}
+.lp-hero h1{color:#fff;font-weight:200;font-size:clamp(38px,5.6vw,78px);line-height:1.06;letter-spacing:.06em;text-transform:uppercase}
+.lp-hero h1 em{display:block;color:var(--gold-2);font-size:1.5em;line-height:.95;text-transform:none;font-variant-numeric:lining-nums}
+.lp-hero .lede{color:#e2dfd8;margin-top:24px;max-width:46ch}
+.lp-who{display:flex;align-items:center;gap:16px;margin-top:30px}
+.lp-who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.lp-who strong{display:block;color:#fff;font-weight:400;font-size:17px;line-height:1.35}
+.lp-who span{font-size:14px;line-height:1.4;display:block}
+.lp-who a{color:var(--gold-2);text-underline-offset:3px}
+.lp-form{background:var(--paper);border-top:2px solid var(--gold);display:block}
+.lp-form h2{font-weight:300;font-size:24px;line-height:1.3;margin-bottom:6px}
+.lp-form .sub{font-size:14.5px;color:var(--mute);margin-bottom:22px}
+.lp-form .step2,.lp-form .step1{display:grid;gap:18px;border:0;padding:0;margin:0;min-width:0}
+.lp-form [hidden]{display:none!important}
+.lp-form .legend{padding:0;margin-bottom:10px;color:#5d5a54}
+.lp-form label:not(.check){color:#5d5a54}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.picks label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px;border:1px solid #cfc8bb;color:var(--ink)!important;font:400 15px/1.3 var(--sans);letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s,border-color .2s}
+.picks input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.picks label:hover{border-color:var(--gold-deep)}
+.picks label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff!important}
+.picks label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.lp-form .btn{width:100%;min-height:54px}
+.lp-form .fine{max-width:none}
+.lp-back{background:none;border:0;padding:8px 0;font:400 14px/1 var(--sans);color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;justify-self:start}
+.lp-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:0}
+.lp-nums div{padding:32px clamp(16px,2.6vw,36px)}
+.lp-nums div+div{border-left:1px solid var(--line)}
+.lp-nums dt{font:200 clamp(40px,4.8vw,62px)/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.lp-nums dd{margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--mute)}
+.lp-real{margin-top:30px;max-width:66ch}
+.lp-sec{padding-block:clamp(60px,8vw,112px)}
+.lp-sec .h{letter-spacing:.1em}
+.lp-meet .two{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center}
+.lp-meet img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%}
+@media (max-width:860px){.lp-meet .two{grid-template-columns:1fr}}
+.lp-end{background:var(--ink);color:#c9c6bf;text-align:center;padding-block:clamp(60px,8vw,104px)}
+.lp-end h2{color:#fff;font-weight:200;font-size:clamp(28px,4vw,50px);line-height:1.2;letter-spacing:.08em;text-transform:uppercase}
+.lp-end p{margin:18px auto 0;max-width:46ch}
+.lp-end .cta-row{justify-content:center}
+.lp-foot{background:#050505;color:#8d8a83;padding-block:32px;font-size:13px;line-height:1.7}
+.lp-foot .wrap{display:grid;gap:10px}
+.lp-foot p{max-width:100ch}
+.lp-foot strong{color:#d9d6cf;font-weight:500}
+.lp-foot a{color:#d9d6cf}
+@media (max-width:900px){
+  .lp-hero::before{background:linear-gradient(180deg,rgba(11,11,11,.72),rgba(11,11,11,.94) 62%),url("https://images.unsplash.com/photo-1519050959391-ce49bd1a6058?auto=format&fit=crop&w=900&q=65") center top/auto 560px no-repeat}
+  .lp-hero .wrap{grid-template-columns:1fr;gap:26px;padding-block:30px 44px}
+  .lp-hero .lede{margin-top:16px}
+  .lp-who{margin-top:20px}
+}
+@media (max-width:640px){
+  .lp-bar .luxre-logo img{height:32px}
+  .lp-bar .brand span{letter-spacing:.2em}
+  .lp-bar .brand small{letter-spacing:.12em}
+  .lp-nums{grid-template-columns:1fr}
+  .lp-nums div{padding:24px 0}
+  .lp-nums div+div{border-left:0;border-top:1px solid var(--line)}
+}
+.err1{color:#9b2c1f;font-size:14px}
+@media (max-width:640px){.callcard.lp-wait{transform:translateY(140%)!important}}

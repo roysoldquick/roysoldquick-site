@@ -34,6 +34,11 @@
   to = "/home-value/"
   status = 301
 
+[[redirects]]
+  from = "/2027"
+  to = "/sell-2027/"
+  status = 301
+
 # Keep source files and tooling off the public site.
 [[redirects]]
   from = "/content/*"
