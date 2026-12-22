@@ -146,25 +146,25 @@ CITY_NAMES = [c["name"] for c in CITIES]
 # Listings shown on the homepage and the listings page.
 LISTINGS = [
     {
-        "status": "Just listed", "city": "Orange", "addr": "2117 N Orange Olive Rd, Orange, CA 92865",
+        "status": "For sale", "city": "Orange", "addr": "2117 N Orange Olive Rd, Orange, CA 92865",
         "price": "$2,900,000", "type": "Commercial · land, building and business",
         "facts": [("±0.52", "Acre lot"), ("C-1", "Zoning"), ("2,109", "Bldg sq ft")],
         "blurb": "Own the land, the building and the long-established Lighthouse Laundromat with all equipment. A 22,605 sq ft C-1 lot on high-traffic Orange Olive Rd with wide frontage, a pylon sign and a seller-reported drive-through entitlement (buyer to verify with the City).",
         "mls": "MLS# OC26225226 · OC26225221",
     },
     {
-        "status": "Price improved", "city": "San Jacinto", "addr": "772 Saint Alban Rd, San Jacinto, CA 92583",
+        "status": "In escrow", "city": "San Jacinto", "addr": "772 Saint Alban Rd, San Jacinto, CA 92583",
         "price": "$309,999", "type": "Single-story · gated 55+ community",
         "facts": [("2", "Beds"), ("2", "Baths"), ("1,503", "Sq ft")],
-        "blurb": "Single-story home in Maravilla Estates, a gated 55+ community. Open floor plan, updated baths, indoor laundry, solar and a 2-car attached garage.",
+        "blurb": "Single-story home in Maravilla Estates, a gated 55+ community. Open floor plan, updated baths, indoor laundry, solar and a 2-car attached garage. In escrow, and the seller is open to backup offers.",
         "mls": "MLS# OC26215204",
     },
     {
-        "status": "Active", "city": "Los Angeles", "addr": "1272 W Court St, Los Angeles, CA 90026",
-        "price": "$1,100,000", "type": "Land · R4 zoning near Downtown LA",
-        "facts": [("3", "Adjacent lots"), ("±0.48", "Acres combined"), ("R4", "Zoning")],
-        "blurb": "High-density R4 land just west of Downtown LA. The 1272 lot is offered at $1.1M, and package pricing is available for all three lots (1272 to 1276).",
-        "mls": "",
+        "status": "In escrow", "city": "Los Angeles", "addr": "1272 & 1274 W Court St, Los Angeles, CA 90026",
+        "price": "$1,100,000", "type": "Land · R4 zoning near Downtown LA · list price for 1272",
+        "facts": [("2", "Lots in escrow"), ("R4", "Zoning")],
+        "blurb": "Two adjacent high-density R4 lots just west of Downtown LA, now in escrow together. Selling land or a teardown? Ask me how I marketed these.",
+        "mls": "MLS# OC26160130",
     },
 ]
 SOLD = [
@@ -464,7 +464,7 @@ def listing_card(l, closed=False):
 def listings_block(show_head=True):
     active = "\n".join(listing_card(l) for l in LISTINGS)
     sold = "\n".join(listing_card(l, True) for l in SOLD)
-    headhtml = """<div class="shead"><p class="eyebrow">Listings &amp; recent sales</p><h2 class="h">On the market now</h2></div>""" if show_head else ""
+    headhtml = """<div class="shead"><p class="eyebrow">Listings &amp; recent sales</p><h2 class="h">For sale and in escrow</h2></div>""" if show_head else ""
     return f"""{headhtml}
 <div class="lgrid">{active}</div>
 <h3 class="subh">Recently closed</h3>
